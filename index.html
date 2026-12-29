@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHASKAR ELECTRONICS | LED/LCD TV Repair & Panel Bonding Lab — Kanker, CG</title>
+  <meta name="description" content="BHASKAR ELECTRONICS by Virendra Bhaskar — LED/LCD, 4K, 8K & OLED TV Repairing, Panel Bonding Machine Lab, Motherboard, Power Supply, Software & Monitor Servicing in Jhuniapara, Kanker, Chhattisgarh 494334." />
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/jpeg" href="assets/images/be-logo.jpg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BHASKAR ELECTRONICS — TV Repair & Panel Bonding Lab, Kanker" />
+  <meta property="og:description" content="LED/LCD, 4K/8K, OLED & Plasma TV Repairing, COF Panel Bonding, Power Supply & Motherboard Solutions. Call 8120914422 / 7024489915." />
+  <meta property="og:image" content="assets/images/shop-banner-poster.jpg" />
+
+  <!-- Google Fonts: Orbitron (display) + Plus Jakarta Sans + Noto Sans Devanagari (Hindi) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- Subtle fixed PCB background pattern -->
+  <div class="pcb-bg-overlay" aria-hidden="true"></div>
+
+  <!-- Electric click sparks canvas -->
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+
+  <!-- Power-On Boot Screen -->
+  <div class="power-boot" id="power-boot" aria-hidden="true">
+    <div class="boot-ring">
+      <img src="assets/images/be-logo.jpg" alt="BE Logo" />
+    </div>
+    <div class="boot-label">POWERING UP // BHASKAR ELECTRONICS</div>
+    <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+  </div>
+
+  <!-- ======================================================================
+       HEADER / NAVBAR
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-mark">
+        <div class="brand-logo-wrap">
+          <img src="assets/images/be-logo.jpg" alt="Bhaskar Electronics BE Logo" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">BHASKAR <span>ELECTRONICS</span></div>
+          <div class="brand-sub"><span class="pulse-dot"></span> KANKER // TV &amp; BONDING LAB</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active" data-en="Home" data-hi="होम">Home</a></li>
+        <li><a href="#diagnostics" data-en="Fault Check" data-hi="फॉल्ट चेक">Fault Check</a></li>
+        <li><a href="#services" data-en="Services" data-hi="सेवाएँ">Services</a></li>
+        <li><a href="#bonding-lab" data-en="Bonding Lab" data-hi="बॉन्डिंग लैब">Bonding Lab</a></li>
+        <li><a href="#about" data-en="About" data-hi="परिचय">About</a></li>
+        <li><a href="#gallery" data-en="Gallery" data-hi="गैलरी">Gallery</a></li>
+        <li><a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-pill active" data-lang="en">EN</button>
+          <button type="button" class="lang-pill" data-lang="hi">हिंदी</button>
+        </div>
+        <a href="tel:8120914422" class="btn btn-primary btn-sm desktop-only">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          8120914422
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero" id="home">
+      <canvas id="circuit-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-lang-bar">
+            <span>🌐 <strong data-en="Language:" data-hi="भाषा:">Language:</strong></span>
+            <button type="button" class="lang-pill active" data-lang="en">English</button>
+            <button type="button" class="lang-pill" data-lang="hi">हिंदी</button>
+          </div>
+          <div class="hero-badge-row">
+            <span class="eyebrow"><span class="pulse-dot"></span> <span data-en="KANKER'S PRECISION TV LAB" data-hi="कांकेर की आधुनिक टीवी रिपेयर लैब">KANKER'S PRECISION TV LAB</span></span>
+            <span class="eyebrow red" data-en="PANEL BONDING MACHINE" data-hi="पैनल बॉन्डिंग मशीन">PANEL BONDING MACHINE</span>
+          </div>
+
+          <h1 class="hero-title" data-en="BHASKAR <span class='grad-word'>ELECTRONICS</span>" data-hi="भास्कर <span class='grad-word'>इलेक्ट्रॉनिक्स</span>">
+            BHASKAR <span class="grad-word">ELECTRONICS</span>
+          </h1>
+
+          <div class="hero-hindi-tag">
+            <span>⚡</span>
+            <span>हमारे यहाँ बॉन्डिंग मशीन से LED TV के डिस्प्ले रिपेयर किया जाता है।</span>
+          </div>
+
+          <p class="hero-subtitle"
+             data-en="Expert chip-level repair &amp; ACF Panel Bonding for LED/LCD, 4K, 8K, OLED &amp; Plasma TVs, Monitors, Motherboards, Power Supplies &amp; Smart TV Software — led by <strong>Virendra Bhaskar</strong> in Jhuniapara, Kanker."
+             data-hi="<strong>वीरेंद्र भास्कर</strong> के नेतृत्व में झुनियापारा, कांकेर में LED/LCD, 4K, 8K, OLED व प्लाज्मा टीवी, मॉनिटर, मदरबोर्ड, पावर सप्लाई, सॉफ्टवेयर और पैनल बॉन्डिंग की भरोसेमंद चिप-लेवल सर्विस।">
+            Expert chip-level repair &amp; ACF Panel Bonding for LED/LCD, 4K, 8K, OLED &amp; Plasma TVs, Monitors, Motherboards, Power Supplies &amp; Smart TV Software — led by <strong>Virendra Bhaskar</strong> in Jhuniapara, Kanker.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary" data-en="⚡ Book TV Repair" data-hi="⚡ रिपेयर बुक करें">⚡ Book TV Repair</a>
+            <a href="https://wa.me/918120914422?text=Hello%20Bhaskar%20Electronics%2C%20I%20need%20TV%20repair%20service." target="_blank" rel="noopener" class="btn btn-whatsapp" data-en="WhatsApp Us" data-hi="WhatsApp करें">WhatsApp Us</a>
+            <a href="#services" class="btn btn-cyan" data-en="Explore 10 Services" data-hi="सभी 10 सेवाएँ देखें">Explore 10 Services</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div class="hero-meta-chip">
+              <strong>ACF / COF</strong>
+              <span data-en="In-House Bonding Machine" data-hi="इन-हाउस बॉन्डिंग मशीन">In-House Bonding Machine</span>
+            </div>
+            <div class="hero-meta-chip">
+              <strong>24" – 85"+</strong>
+              <span data-en="LED, LCD, 4K, 8K &amp; OLED" data-hi="सभी साइज व स्मार्ट टीवी">LED, LCD, 4K, 8K &amp; OLED</span>
+            </div>
+            <div class="hero-meta-chip">
+              <strong>494334</strong>
+              <span data-en="Main Rd, Jhuniapara, Kanker" data-hi="मेन रोड, झुनियापारा, कांकेर">Main Rd, Jhuniapara, Kanker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hud-logo-float" title="Official BE Emblem">
+            <img src="assets/images/be-logo.jpg" alt="BE Logo" />
+          </div>
+
+          <div class="hero-hud-card">
+            <div class="hero-hud-inner">
+              <div class="hud-corner hud-tl"></div>
+              <div class="hud-corner hud-tr"></div>
+              <div class="hud-corner hud-bl"></div>
+              <div class="hud-corner hud-br"></div>
+              <img src="assets/images/owner-bonding-work.jpg" alt="Virendra Bhaskar operating panel bonding machine at Bhaskar Electronics" />
+              <div class="hero-scanline"></div>
+              <div class="hero-beam"></div>
+              <div class="hud-status-bar">
+                <div class="osc-wrap">
+                  <div class="osc-label">
+                    <span>CH1: PANEL SIGNAL // ACTIVE</span>
+                    <span>230V AC / 12V DC OK</span>
+                  </div>
+                  <canvas id="osc-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-owner-chip">
+            <img src="assets/images/owner-bonding-work.jpg" alt="Virendra Bhaskar at panel bonding machine" />
+            <div>
+              <strong>Virendra Bhaskar</strong>
+              <span data-en="OWNER &amp; LEAD TECHNICIAN" data-hi="संचालक व प्रमुख तकनीशियन">OWNER &amp; LEAD TECHNICIAN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Marquee -->
+    <div class="brand-marquee" aria-label="Supported TV Brands">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- Stats Strip -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-value" data-count-to="10" data-suffix="+">10<span>+</span></div>
+            <div class="stat-label" data-en="Specialized Repair Services" data-hi="विशेष रिपेयरिंग सेवाएँ">Specialized Repair Services</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count-to="100" data-suffix="%">100<span>%</span></div>
+            <div class="stat-label" data-en="Transparent Fault Diagnosis" data-hi="सटीक व पारदर्शी जांच">Transparent Fault Diagnosis</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count-to="8" data-suffix="K">8<span>K</span></div>
+            <div class="stat-label" data-en="Up to 8K &amp; OLED Ready Lab" data-hi="8K व OLED तक की सर्विस">Up to 8K &amp; OLED Ready Lab</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count-to="2" data-suffix=" Lines">2<span> Lines</span></div>
+            <div class="stat-label" data-en="Direct Helplines Available" data-hi="डायरेक्ट हेल्पलाइन नंबर">Direct Helplines Available</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="voltage-divider"></div>
+
+    <!-- ====================================================================
+         SMART ELECTRICAL FAULT SCANNER
+         ==================================================================== -->
+    <section class="section section-alt" id="diagnostics">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">⚡ <span data-en="INTERACTIVE CIRCUIT CHECK" data-hi="स्मार्ट फॉल्ट स्कैनर">INTERACTIVE CIRCUIT CHECK</span></span>
+          <h2 class="section-title" data-en="Quick TV <span class='accent-cyan'>Fault Scanner</span>" data-hi="अपनी टीवी की <span class='accent-cyan'>समस्या जांचें</span>">Quick TV <span class="accent-cyan">Fault Scanner</span></h2>
+          <p class="section-desc"
+             data-en="Select your TV type and visible symptom to get an instant probable fault analysis and recommended Bhaskar Electronics service."
+             data-hi="अपने टीवी का प्रकार और समस्या चुनें — तुरंत जानें कि कौन सा पार्ट खराब हो सकता है और कौन सी सर्विस ज़रूरी है।">
+            Select your TV type and visible symptom to get an instant probable fault analysis and recommended Bhaskar Electronics service.
+          </p>
+        </div>
+
+        <div class="scanner-box reveal">
+          <div class="scanner-grid">
+            <div>
+              <span class="scanner-step-label" data-en="Step 01 // Select Display Type" data-hi="स्टेप 01 // टीवी / डिस्प्ले चुनें">Step 01 // Select Display Type</span>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-tv-type="LED / LCD TV">LED / LCD TV</button>
+                <button type="button" class="chip-btn" data-tv-type="4K / 8K Smart TV">4K / 8K Smart TV</button>
+                <button type="button" class="chip-btn" data-tv-type="OLED / QLED TV">OLED / QLED TV</button>
+                <button type="button" class="chip-btn" data-tv-type="Plasma TV">Plasma TV</button>
+                <button type="button" class="chip-btn" data-tv-type="PC / CCTV Monitor">Monitor</button>
+              </div>
+
+              <span class="scanner-step-label" data-en="Step 02 // Select Visible Symptom" data-hi="स्टेप 02 // समस्या चुनें">Step 02 // Select Visible Symptom</span>
+              <div class="chip-group">
+                <button type="button" class="chip-btn active" data-symptom="lines" data-en="Vertical / Horizontal Lines" data-hi="खड़ी या आड़ी लाइनें">Vertical / Horizontal Lines</button>
+                <button type="button" class="chip-btn" data-symptom="dead" data-en="No Power / Dead" data-hi="बंद / पावर नहीं">No Power / Dead</button>
+                <button type="button" class="chip-btn" data-symptom="nosoundpic" data-en="Sound OK, Black Screen" data-hi="आवाज़ है, स्क्रीन काली">Sound OK, Black Screen</button>
+                <button type="button" class="chip-btn" data-symptom="double" data-en="Double / Flicker Image" data-hi="डबल / हिलता चित्र">Double / Flicker Image</button>
+                <button type="button" class="chip-btn" data-symptom="logo" data-en="Stuck on Logo / Software" data-hi="लोगो हैंग / सॉफ्टवेयर">Stuck on Logo / Software</button>
+                <button type="button" class="chip-btn" data-symptom="crack" data-en="Cracked / Broken Glass" data-hi="टूटी हुई स्क्रीन">Cracked / Broken Glass</button>
+              </div>
+            </div>
+
+            <div class="scanner-result" id="scanner-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="voltage-divider"></div>
+
+    <!-- ====================================================================
+         ALL 10 SERVICES
+         ==================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow red" data-en="COMPLETE ELECTRONICS CARE" data-hi="संपूर्ण इलेक्ट्रॉनिक्स सेवा">COMPLETE ELECTRONICS CARE</span>
+          <h2 class="section-title" data-en="Our 10 Specialized <span class='accent-red'>Services</span>" data-hi="हमारी 10 विशेषज्ञ <span class='accent-red'>सेवाएँ</span>">Our 10 Specialized <span class="accent-red">Services</span></h2>
+          <p class="section-desc"
+             data-en="From power supply voltage repair and software flashing to industrial ACF panel bonding — click any service to inspect details."
+             data-hi="पावर सप्लाई, मदरबोर्ड व सॉफ्टवेयर से लेकर हाई-टेक पैनल बॉन्डिंग तक — किसी भी सर्विस पर क्लिक कर पूरी जानकारी देखें।">
+            From power supply voltage repair and software flashing to industrial ACF panel bonding — click any service to inspect details.
+          </p>
+        </div>
+
+        <div class="filter-tabs reveal">
+          <button type="button" class="filter-btn active" data-service-filter="all" data-en="All Services (10)" data-hi="सभी सेवाएँ (10)">All Services (10)</button>
+          <button type="button" class="filter-btn" data-service-filter="panel" data-en="Panel &amp; Bonding" data-hi="पैनल व बॉन्डिंग">Panel &amp; Bonding</button>
+          <button type="button" class="filter-btn" data-service-filter="tv" data-en="TVs &amp; Monitors" data-hi="टीवी व मॉनिटर">TVs &amp; Monitors</button>
+          <button type="button" class="filter-btn" data-service-filter="board" data-en="Power &amp; Motherboard" data-hi="पावर व मदरबोर्ड">Power &amp; Motherboard</button>
+          <button type="button" class="filter-btn" data-service-filter="software" data-en="Software" data-hi="सॉफ्टवेयर">Software</button>
+        </div>
+
+        <div class="services-grid reveal" id="services-grid"></div>
+      </div>
+    </section>
+
+    <div class="voltage-divider"></div>
+
+    <!-- ====================================================================
+         PANEL BONDING LAB & INTERACTIVE BEFORE/AFTER SLIDER
+         ==================================================================== -->
+    <section class="section section-alt" id="bonding-lab">
+      <div class="container">
+        <div class="lab-grid">
+          <div class="reveal">
+            <div class="compare-wrapper" id="compare-wrapper">
+              <!-- After (Crystal clear repaired display output) -->
+              <div class="compare-layer">
+                <img src="assets/images/real-tv-screen.jpg" alt="Repaired crystal clear LED TV display output" />
+              </div>
+              <!-- Before (Simulated vertical color lines fault) -->
+              <div class="compare-layer compare-before" id="compare-before">
+                <img src="assets/images/real-tv-screen.jpg" alt="Faulty display with vertical lines before panel bonding" />
+                <div class="fault-lines-overlay"></div>
+              </div>
+              <span class="compare-tag before" data-en="BEFORE: LINES FAULT" data-hi="पहले: लाइन फॉल्ट">BEFORE: LINES FAULT</span>
+              <span class="compare-tag after" data-en="AFTER: BONDED" data-hi="बाद में: क्लियर">AFTER: BONDED</span>
+              <div class="compare-handle" id="compare-handle">
+                <div class="compare-knob">⇄</div>
+              </div>
+            </div>
+            <p class="compare-caption" data-en="⚡ Drag the electric slider to simulate Before vs. After Panel Bonding clarity (visual demo)" data-hi="⚡ पैनल बॉन्डिंग से पहले और बाद का अंतर देखने के लिए स्लाइडर को खींचें (डेमो)">⚡ Drag the electric slider to simulate Before vs. After Panel Bonding clarity (visual demo)</p>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow red" data-en="IN-HOUSE ACF BONDING MACHINE" data-hi="इन-हाउस ACF बॉन्डिंग मशीन">IN-HOUSE ACF BONDING MACHINE</span>
+            <h2 class="section-title" data-en="Save Your Display With <span class='accent-cyan'>Panel Bonding</span>" data-hi="नया पैनल बदलने के खर्च से बचें — <span class='accent-cyan'>पैनल बॉन्डिंग</span>">Save Your Display With <span class="accent-cyan">Panel Bonding</span></h2>
+            <p style="color:var(--chrome-3);"
+               data-en="Many TVs with vertical lines, blank bars, or dim half-screens do NOT need a costly new display. Our optical COF/TAB bonding machine restores original flex ribbon connections cleanly."
+               data-hi="खड़ी लाइनों, ब्लैंक पट्टी या आधी काली स्क्रीन वाले ज़्यादातर टीवी में नया डिस्प्ले लगाने की ज़रूरत नहीं पड़ती। हमारी ऑप्टिकल बॉन्डिंग मशीन से COF रिबन को सुरक्षित तरीके से रिपेयर किया जाता है।">
+              Many TVs with vertical lines, blank bars, or dim half-screens do NOT need a costly new display. Our optical COF/TAB bonding machine restores original flex ribbon connections cleanly.
+            </p>
+
+            <ul class="lab-features">
+              <li>
+                <span class="lab-check">✓</span>
+                <div>
+                  <strong style="color:#fff;" data-en="Dual-Camera Optical Alignment" data-hi="डुअल-कैमरा ऑप्टिकल अलाइनमेंट">Dual-Camera Optical Alignment</strong>
+                  <p style="font-size:0.84rem;color:var(--chrome-3);" data-en="Microscopic precision aligning gold PCB/COF traces to LCD glass electrodes." data-hi="ग्लास पैनल और COF रिबन के बारीक ट्रैक की माइक्रोस्कोप से सटीक सेटिंग।">Microscopic precision aligning gold PCB/COF traces to LCD glass electrodes.</p>
+                </div>
+              </li>
+              <li>
+                <span class="lab-check">✓</span>
+                <div>
+                  <strong style="color:#fff;" data-en="Controlled Heat &amp; Vacuum Pressing" data-hi="कंट्रोल्ड हीट व वैक्यूम प्रेसिंग">Controlled Heat &amp; Vacuum Pressing</strong>
+                  <p style="font-size:0.84rem;color:var(--chrome-3);" data-en="Factory-grade ACF tape bonding ensures durable, vibration-resistant joints." data-hi="मजबूत और टिकाऊ डिस्प्ले जोड़ के लिए सही तापमान व दबाव में बॉन्डिंग।">Factory-grade ACF tape bonding ensures durable, vibration-resistant joints.</p>
+                </div>
+              </li>
+              <li>
+                <span class="lab-check">✓</span>
+                <div>
+                  <strong style="color:#fff;" data-en="Huge Cost Savings vs. Replacement" data-hi="पूरा डिस्प्ले बदलने से बड़ी बचत">Huge Cost Savings vs. Replacement</strong>
+                  <p style="font-size:0.84rem;color:var(--chrome-3);" data-en="Restore your existing LED/4K panel at a smart, budget-friendly repair price." data-hi="किफायती दर पर अपने मौजूदा LED/4K पैनल को फिर से शानदार बनाएं।">Restore your existing LED/4K panel at a smart, budget-friendly repair price.</p>
+                </div>
+              </li>
+            </ul>
+
+            <a href="#contact" class="btn btn-primary" data-en="Book Panel Bonding Check" data-hi="पैनल बॉन्डिंग चेक बुक करें">Book Panel Bonding Check</a>
+          </div>
+        </div>
+
+        <!-- 4-Step Workflow -->
+        <div class="workflow-grid reveal">
+          <div class="workflow-step">
+            <div class="step-num">01</div>
+            <h4 data-en="Voltage &amp; Signal Check" data-hi="वोल्टेज व सिग्नल जांच">Voltage &amp; Signal Check</h4>
+            <p data-en="T-CON, scalar PCB, CKV &amp; COF continuity testing to pinpoint the exact fault." data-hi="T-CON, स्केलर PCB और COF लाइन टेस्टिंग से समस्या की सटीक पहचान।">T-CON, scalar PCB, CKV &amp; COF continuity testing to pinpoint the exact fault.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="step-num">02</div>
+            <h4 data-en="Cleaning &amp; ACF Prep" data-hi="क्लीनिंग व ACF तैयारी">Cleaning &amp; ACF Prep</h4>
+            <p data-en="Anti-static removal of damaged ribbon adhesive and microscopic glass cleaning." data-hi="खराब गोंद की सफ़ाई और ग्लास ट्रैक को ESD-सेफ तरीके से तैयार करना।">Anti-static removal of damaged ribbon adhesive and microscopic glass cleaning.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="step-num">03</div>
+            <h4 data-en="Precision Heat Bonding" data-hi="सटीक हीट बॉन्डिंग">Precision Heat Bonding</h4>
+            <p data-en="Optical camera alignment followed by regulated ACF thermal compression bonding." data-hi="ऑप्टिकल कैमरे से अलाइन कर सही तापमान पर COF बॉन्डिंग।">Optical camera alignment followed by regulated ACF thermal compression bonding.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="step-num">04</div>
+            <h4 data-en="HD/4K Color Stress Test" data-hi="HD/4K फाइनल टेस्टिंग">HD/4K Color Stress Test</h4>
+            <p data-en="Full-screen RGB, contrast &amp; burn-in run check before handing your TV back." data-hi="डिलीवरी से पहले RGB कलर, ब्राइटनेस और वीडियो प्लेबैक की पूरी जांच।">Full-screen RGB, contrast &amp; burn-in run check before handing your TV back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="voltage-divider"></div>
+
+    <!-- ====================================================================
+         ABOUT OWNER & WORKSHOP
+         ==================================================================== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="owner-photo-frame reveal">
+          <img src="assets/images/owner-bonding-work.jpg" alt="Virendra Bhaskar working on panel bonding machine at Bhaskar Electronics" />
+          <div class="owner-badge-float">
+            <div>
+              <strong>Virendra Bhaskar</strong>
+              <span data-en="Founder • Bhaskar Electronics, Kanker" data-hi="संचालक • भास्कर इलेक्ट्रॉनिक्स, कांकेर">Founder • Bhaskar Electronics, Kanker</span>
+            </div>
+            <img src="assets/images/be-logo.jpg" alt="BE Badge" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--be-red-bright);aspect-ratio:1/1;" />
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow" data-en="ABOUT BHASKAR ELECTRONICS" data-hi="हमारे बारे में">ABOUT BHASKAR ELECTRONICS</span>
+          <h2 class="section-title" data-en="Dedicated Display Lab in <span class='accent-red'>Kanker</span>" data-hi="कांकेर का भरोसेमंद <span class='accent-red'>डिस्प्ले रिपेयर सेंटर</span>">Dedicated Display Lab in <span class="accent-red">Kanker</span></h2>
+          <p style="color:var(--chrome-3);margin-bottom:14px;"
+             data-en="<strong>Bhaskar Electronics</strong> is a specialized LED/LCD TV repairing and panel bonding workshop operated by <strong>Virendra Bhaskar</strong>. Equipped with an industrial COF/TAB bonding machine and precision chip-level diagnostic tools, we serve families, offices, schools, and businesses across District Kanker and nearby areas."
+             data-hi="<strong>भास्कर इलेक्ट्रॉनिक्स</strong> की स्थापना <strong>वीरेंद्र भास्कर</strong> द्वारा की गई है। आधुनिक COF/TAB पैनल बॉन्डिंग मशीन और चिप-लेवल टूल्स के साथ हम कांकेर जिले और आसपास के क्षेत्रों के घरों, दुकानों व ऑफिसों को भरोसेमंद टीवी रिपेयर सेवा देते हैं।">
+            <strong>Bhaskar Electronics</strong> is a specialized LED/LCD TV repairing and panel bonding workshop operated by <strong>Virendra Bhaskar</strong>. Equipped with an industrial COF/TAB bonding machine and precision chip-level diagnostic tools, we serve families, offices, schools, and businesses across District Kanker and nearby areas.
+          </p>
+          <p style="color:var(--chrome-3);"
+             data-en="Our goal is simple: diagnose honestly, repair down to the component level whenever possible, and deliver clear, durable results without unnecessary replacement bills."
+             data-hi="हमारा उद्देश्य साफ है: समस्या की ईमानदारी से जांच, जहाँ तक संभव हो चिप-लेवल रिपेयर, और बिना अनावश्यक खर्च के टिकाऊ परिणाम देना।">
+            Our goal is simple: diagnose honestly, repair down to the component level whenever possible, and deliver clear, durable results without unnecessary replacement bills.
+          </p>
+
+          <div class="trust-mini-grid">
+            <div class="trust-mini-card">
+              <h4>🔧 <span data-en="Hands-On Lab" data-hi="अपनी बॉन्डिंग लैब">Hands-On Lab</span></h4>
+              <p data-en="Real bonding machine right on-site — no outside middleman delay." data-hi="शॉप पर ही असली बॉन्डिंग मशीन, बाहरी देरी नहीं।">Real bonding machine right on-site — no outside middleman delay.</p>
+            </div>
+            <div class="trust-mini-card">
+              <h4>💡 <span data-en="Honest Guidance" data-hi="सही और साफ सलाह">Honest Guidance</span></h4>
+              <p data-en="Clear repair vs. replacement estimate before any work starts." data-hi="काम शुरू करने से पहले स्पष्ट जानकारी व अनुमानित खर्च।">Clear repair vs. replacement estimate before any work starts.</p>
+            </div>
+            <div class="trust-mini-card">
+              <h4>⚡ <span data-en="ESD &amp; Surge Safe" data-hi="सुरक्षित रिपेयरिंग">ESD &amp; Surge Safe</span></h4>
+              <p data-en="Proper testing equipment for delicate 4K, 8K &amp; OLED boards." data-hi="4K, 8K व OLED टीवी के लिए सुरक्षित टेस्टिंग उपकरण।">Proper testing equipment for delicate 4K, 8K &amp; OLED boards.</p>
+            </div>
+            <div class="trust-mini-card">
+              <h4>📍 <span data-en="Easy Landmark" data-hi="आसान लोकेशन">Easy Landmark</span></h4>
+              <p data-en="In front of Gayatri Mandir, Near HDFC Bank, Jhuniapara." data-hi="गायत्री मंदिर के सामने, HDFC बैंक के पास, झुनियापारा।">In front of Gayatri Mandir, Near HDFC Bank, Jhuniapara.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn btn-cyan" data-open-card="true" data-en="🪪 View Digital Visiting Card" data-hi="🪪 डिजिटल विजिटिंग कार्ड देखें">🪪 View Digital Visiting Card</button>
+            <a href="mailto:Bhaskarviru27@gmail.com" class="btn btn-ghost">Bhaskarviru27@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="voltage-divider"></div>
+
+    <!-- ====================================================================
+         OFFICIAL POSTERS & WORK GALLERY
+         ==================================================================== -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-en="POSTERS &amp; WORK SHOWCASE" data-hi="पोस्टर व कार्य गैलरी">POSTERS &amp; WORK SHOWCASE</span>
+          <h2 class="section-title" data-en="Workshop <span class='accent-cyan'>Gallery</span> &amp; Posters" data-hi="वर्कशॉप <span class='accent-cyan'>गैलरी</span> व पोस्टर">Workshop <span class="accent-cyan">Gallery</span> &amp; Posters</h2>
+          <p class="section-desc"
+             data-en="Explore our official Bhaskar Electronics banner poster, real panel bonding operation photo, chrome emblem, and high-tech repair lab visuals."
+             data-hi="भास्कर इलेक्ट्रॉनिक्स का ऑफिशियल पोस्टर, असली पैनल बॉन्डिंग मशीन फोटो, BE लोगो और लैब के दृश्य देखें।">
+            Explore our official Bhaskar Electronics banner poster, real panel bonding operation photo, chrome emblem, and high-tech repair lab visuals.
+          </p>
+        </div>
+
+        <div class="filter-tabs reveal">
+          <button type="button" class="filter-btn active" data-gallery-filter="all" data-en="All Media" data-hi="सभी फोटो">All Media</button>
+          <button type="button" class="filter-btn" data-gallery-filter="poster" data-en="Posters &amp; Logo" data-hi="पोस्टर व लोगो">Posters &amp; Logo</button>
+          <button type="button" class="filter-btn" data-gallery-filter="workshop" data-en="Real Work Photos" data-hi="असली कार्य फोटो">Real Work Photos</button>
+          <button type="button" class="filter-btn" data-gallery-filter="lab" data-en="Lab &amp; PCBs" data-hi="लैब व PCB">Lab &amp; PCBs</button>
+          <button type="button" class="filter-btn" data-gallery-filter="display" data-en="Displays" data-hi="डिस्प्ले">Displays</button>
+        </div>
+
+        <div class="gallery-grid reveal" id="gallery-grid"></div>
+
+        <div class="poster-banner-bar reveal">
+          <div>
+            <h3 style="font-family:var(--font-display);color:#fff;font-size:1.15rem;margin-bottom:4px;" data-en="Share or Print Bhaskar Electronics Card" data-hi="भास्कर इलेक्ट्रॉनिक्स का डिजिटल कार्ड प्रिंट / शेयर करें">Share or Print Bhaskar Electronics Card</h3>
+            <p style="font-size:0.88rem;color:var(--chrome-3);" data-en="Keep our official contact numbers, logo &amp; Kanker landmark ready anytime." data-hi="संपर्क नंबर, लोगो और पता कभी भी आसानी से सेव या प्रिंट करें।">Keep our official contact numbers, logo &amp; Kanker landmark ready anytime.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-card="true" data-en="Open Printable Card" data-hi="प्रिंटेबल कार्ड खोलें">Open Printable Card</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="voltage-divider"></div>
+
+    <!-- ====================================================================
+         FAQ SECTION
+         ==================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-en="COMMON QUESTIONS" data-hi="अक्सर पूछे जाने वाले सवाल">COMMON QUESTIONS</span>
+          <h2 class="section-title" data-en="Frequently Asked <span class='accent-red'>Questions</span>" data-hi="महत्वपूर्ण <span class='accent-red'>सवाल-जवाब</span>">Frequently Asked <span class="accent-red">Questions</span></h2>
+        </div>
+        <div class="faq-list reveal" id="faq-list"></div>
+      </div>
+    </section>
+
+    <div class="voltage-divider"></div>
+
+    <!-- ====================================================================
+         CONTACT & REPAIR BOOKING
+         ==================================================================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow red" data-en="DIRECT CONTACT &amp; BOOKING" data-hi="संपर्क और बुकिंग">DIRECT CONTACT &amp; BOOKING</span>
+          <h2 class="section-title" data-en="Book Your <span class='accent-cyan'>TV Repair</span>" data-hi="अपनी टीवी <span class='accent-cyan'>रिपेयर बुक करें</span>">Book Your <span class="accent-cyan">TV Repair</span></h2>
+          <p class="section-desc"
+             data-en="Call directly, visit our Jhuniapara shop, or submit the form below to generate a service ticket &amp; send it instantly via WhatsApp."
+             data-hi="सीधे कॉल करें, झुनियापारा शॉप पर आएं, या फॉर्म भरकर तुरंत टिकट आईडी और WhatsApp मैसेज जनरेट करें।">
+            Call directly, visit our Jhuniapara shop, or submit the form below to generate a service ticket &amp; send it instantly via WhatsApp.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <h4 data-en="Owner Contact Numbers" data-hi="संपर्क नंबर (वीरेंद्र भास्कर)">Owner Contact Numbers</h4>
+                  <div class="phone-row">
+                    <a href="tel:8120914422">+91 8120914422</a>
+                    <button type="button" class="copy-mini" onclick="copyText('8120914422','Phone Copied')">Copy</button>
+                  </div>
+                  <div class="phone-row">
+                    <a href="tel:7024489915">+91 7024489915</a>
+                    <button type="button" class="copy-mini" onclick="copyText('7024489915','Phone Copied')">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <h4 data-en="Email Address" data-hi="ईमेल आईडी">Email Address</h4>
+                  <div class="phone-row">
+                    <a href="mailto:Bhaskarviru27@gmail.com">Bhaskarviru27@gmail.com</a>
+                    <button type="button" class="copy-mini" onclick="copyText('Bhaskarviru27@gmail.com','Email Copied')">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <h4 data-en="Shop Address &amp; Landmark" data-hi="शॉप का पता">Shop Address &amp; Landmark</h4>
+                  <p data-en="Main Road, Jhuniapara, In Front of Gayatri Mandir, Near HDFC Bank, District Kanker, Chhattisgarh – 494334."
+                     data-hi="मेन रोड, झुनियापारा, गायत्री मंदिर के सामने, HDFC बैंक के पास, जिला कांकेर, छत्तीसगढ़ – 494334।">
+                    Main Road, Jhuniapara, In Front of Gayatri Mandir, Near HDFC Bank, District Kanker, Chhattisgarh – 494334.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-embed">
+              <iframe
+                title="Bhaskar Electronics Location — Jhuniapara, Kanker"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Jhuniapara%20Kanker%20Chhattisgarh%20494334&t=&z=14&ie=UTF8&iwloc=&output=embed">
+              </iframe>
+              <div class="map-footer-bar">
+                <span>📍 Jhuniapara, Kanker (CG) – 494334</span>
+                <a class="btn btn-sm btn-cyan" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gayatri+Mandir+HDFC+Bank+Jhuniapara+Kanker+Chhattisgarh+494334">Open Map ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-card reveal">
+            <h3 data-en="Request Repair Service" data-hi="रिपेयर सर्विस अनुरोध भेजें">Request Repair Service</h3>
+            <p data-en="Fill your TV details — get an instant Ticket ID and one-click WhatsApp confirmation." data-hi="अपनी टीवी की जानकारी भरें — तुरंत टिकट आईडी और WhatsApp कन्फर्मेशन पाएं।">Fill your TV details — get an instant Ticket ID and one-click WhatsApp confirmation.</p>
+
+            <form id="booking-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="book-name" data-en="Your Name *" data-hi="आपका नाम *">Your Name *</label>
+                  <input type="text" id="book-name" class="form-control" required
+                         data-en-placeholder="Enter full name" data-hi-placeholder="अपना नाम लिखें" placeholder="Enter full name" />
+                </div>
+                <div class="form-group">
+                  <label for="book-phone" data-en="Mobile Number *" data-hi="मोबाइल नंबर *">Mobile Number *</label>
+                  <input type="tel" id="book-phone" class="form-control" required
+                         data-en-placeholder="10-digit number" data-hi-placeholder="10 अंकों का नंबर" placeholder="10-digit number" />
+                </div>
+                <div class="form-group">
+                  <label for="book-brand" data-en="TV / Monitor Brand" data-hi="टीवी / मॉनिटर ब्रांड">TV / Monitor Brand</label>
+                  <input type="text" id="book-brand" class="form-control"
+                         data-en-placeholder="e.g. Samsung, LG, Sony, Mi" data-hi-placeholder="जैसे Samsung, LG, Sony, Mi" placeholder="e.g. Samsung, LG, Sony, Mi" />
+                </div>
+                <div class="form-group">
+                  <label for="book-size" data-en="Screen Size" data-hi="स्क्रीन साइज">Screen Size</label>
+                  <select id="book-size" class="form-control">
+                    <option>24" – 32"</option>
+                    <option selected>40" – 43"</option>
+                    <option>50" – 55"</option>
+                    <option>65" &amp; Above</option>
+                    <option>Desktop Monitor</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="book-service" data-en="Service Needed" data-hi="आवश्यक सेवा चुनें">Service Needed</label>
+                  <select id="book-service" class="form-control"></select>
+                </div>
+                <div class="form-group full">
+                  <label for="book-mode" data-en="Preferred Service Mode" data-hi="सर्विस का तरीका">Preferred Service Mode</label>
+                  <select id="book-mode" class="form-control">
+                    <option value="Drop at Jhuniapara Shop">Drop TV at Jhuniapara Shop (Recommended)</option>
+                    <option value="Call Back for Estimate">Request Call Back for Estimate First</option>
+                    <option value="Inquire Pickup / Visit">Inquire Home Check / Pickup Availability</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="book-notes" data-en="Describe Problem (Optional)" data-hi="समस्या लिखें (वैकल्पिक)">Describe Problem (Optional)</label>
+                  <textarea id="book-notes" class="form-control"
+                            data-en-placeholder="e.g. Vertical lines appeared on left side, sound is working fine..."
+                            data-hi-placeholder="जैसे: स्क्रीन पर बायीं तरफ लाइनें आ रही हैं, आवाज़ सही है..."
+                            placeholder="e.g. Vertical lines appeared on left side, sound is working fine..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary" style="flex:1;" data-en="⚡ Generate Repair Ticket" data-hi="⚡ रिपेयर टिकट जनरेट करें">⚡ Generate Repair Ticket</button>
+              </div>
+            </form>
+
+            <div class="saved-requests" id="saved-requests-wrap" style="display:none;">
+              <h4 data-en="Your Recent Saved Tickets" data-hi="आपके हाल के सेव टिकट">Your Recent Saved Tickets</h4>
+              <div class="ticket-list" id="ticket-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom:14px;">
+            <div class="brand-logo-wrap">
+              <img src="assets/images/be-logo.jpg" alt="BE Logo" />
+            </div>
+            <div class="brand-text">
+              <div class="brand-name">BHASKAR <span>ELECTRONICS</span></div>
+              <div class="brand-sub">VIRENDRA BHASKAR // KANKER</div>
+            </div>
+          </div>
+          <p style="font-size:0.88rem;color:var(--text-muted);max-width:340px;">
+            हमारे यहाँ बॉन्डिंग मशीन से LED TV के डिस्प्ले रिपेयर किया जाता है। Complete LED/LCD, 4K, 8K, OLED &amp; Plasma TV repairing center in Kanker, Chhattisgarh.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#diagnostics">Fault Scanner</a></li>
+            <li><a href="#services">All 10 Services</a></li>
+            <li><a href="#bonding-lab">Panel Bonding Lab</a></li>
+            <li><a href="#gallery">Posters &amp; Gallery</a></li>
+            <li><a href="#contact">Book Repair</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-en="Key Services" data-hi="प्रमुख सेवाएँ">Key Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Panel Bonding (COF/TAB)</a></li>
+            <li><a href="#services">LED / LCD TV Repairing</a></li>
+            <li><a href="#services">Power Supply &amp; Motherboard</a></li>
+            <li><a href="#services">4K, 8K &amp; OLED Services</a></li>
+            <li><a href="#services">Software Problem Solutions</a></li>
+            <li><a href="#services">New Display Installation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-en="Contact Info" data-hi="संपर्क जानकारी">Contact Info</h4>
+          <ul class="footer-links">
+            <li><a href="tel:8120914422">📞 +91 8120914422</a></li>
+            <li><a href="tel:7024489915">📞 +91 7024489915</a></li>
+            <li><a href="mailto:Bhaskarviru27@gmail.com">✉️ Bhaskarviru27@gmail.com</a></li>
+            <li style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;margin-top:6px;">
+              Main Road, Jhuniapara, In Front of Gayatri Mandir, Near HDFC Bank, Dist. Kanker, CG – 494334.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <strong>BHASKAR ELECTRONICS</strong> — Owner: Virendra Bhaskar. All rights reserved.</span>
+        <span style="font-family:var(--font-mono);color:var(--electric-cyan);font-size:0.74rem;">⚡ KANKER // 494334</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING ACTION DOCK
+       ====================================================================== -->
+  <div class="float-dock">
+    <button type="button" class="float-btn float-top" id="scroll-top-btn" aria-label="Scroll to top">
+      <svg class="progress-ring-svg" viewBox="0 0 46 46">
+        <circle cx="23" cy="23" r="21" fill="none" stroke="rgba(0,229,255,0.2)" stroke-width="2.5"></circle>
+        <circle id="scroll-ring-circle" cx="23" cy="23" r="21" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round"></circle>
+      </svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <a href="https://wa.me/918120914422?text=Hello%20Bhaskar%20Electronics%2C%20I%20need%20TV%20repair%20help." target="_blank" rel="noopener" class="float-btn float-wa" aria-label="Chat on WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.21c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+    </a>
+    <a href="tel:8120914422" class="float-btn float-call" aria-label="Call Bhaskar Electronics">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+  </div>
+
+  <!-- ======================================================================
+       MODALS
+       ====================================================================== -->
+  <!-- Service Detail Modal -->
+  <div class="modal-backdrop" id="service-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="service-modal" aria-label="Close">&times;</button>
+      <div id="service-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Booking Receipt Modal -->
+  <div class="modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="receipt-modal" aria-label="Close">&times;</button>
+      <div id="receipt-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Digital Visiting Card Modal -->
+  <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="card-modal" aria-label="Close">&times;</button>
+      <span class="eyebrow no-print">DIGITAL VISITING CARD</span>
+      <div class="biz-card-preview">
+        <div class="biz-card-top">
+          <img src="assets/images/be-logo.jpg" alt="BE Logo" />
+          <div>
+            <h3>BHASKAR ELECTRONICS</h3>
+            <p>भास्कर इलेक्ट्रॉनिक्स • Virendra Bhaskar</p>
+            <div style="font-size:0.76rem;color:var(--electric-cyan);font-family:var(--font-mono);margin-top:4px;">
+              LED / LCD / 4K / 8K / OLED TV &amp; PANEL BONDING LAB
+            </div>
+          </div>
+        </div>
+        <div class="biz-card-details">
+          <div>📞 <strong>8120914422</strong> &nbsp;|&nbsp; <strong>7024489915</strong></div>
+          <div>✉️ Bhaskarviru27@gmail.com</div>
+          <div>📍 Main Road, Jhuniapara, In Front of Gayatri Mandir, Near HDFC Bank, Dist. Kanker, CG – 494334</div>
+          <div style="color:#ffd166;margin-top:6px;font-weight:600;">हमारे यहाँ बॉन्डिंग मशीन से LED TV के डिस्प्ले रिपेयर किया जाता है।</div>
+        </div>
+      </div>
+      <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print Card</button>
+        <button type="button" class="btn btn-cyan" onclick="copyText('BHASKAR ELECTRONICS | Virendra Bhaskar | 8120914422 / 7024489915 | Bhaskarviru27@gmail.com | Main Road, Jhuniapara, In Front of Gayatri Mandir, Near HDFC Bank, Kanker, CG 494334','Card Details Copied')">Copy Contact Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" data-close-modal="lightbox-modal" style="position:fixed;top:20px;right:20px;z-index:1300;" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Gallery Preview" />
+      <p id="lightbox-caption" style="color:#fff;font-weight:600;text-align:center;"></p>
+    </div>
+    <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/electric-fx.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
